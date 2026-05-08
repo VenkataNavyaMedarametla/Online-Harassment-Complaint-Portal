@@ -4,8 +4,8 @@ import mysql from "mysql2/promise";
 const pool = mysql.createPool({
   host: "localhost",
   user: "root",
-  password: "Navya",     
-  database: "safevoice"
+  password: "root1234",     
+  database: "complaint_portal"
 });
 
 export const db = drizzle(pool);
