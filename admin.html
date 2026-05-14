@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Login - SafeVoice Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-white">
+
+<!-- NAVBAR -->
+<nav class="bg-slate-900 px-10 py-5 flex justify-between items-center shadow-lg">
+  <div class="text-3xl font-bold text-cyan-400">🛡️ SafeVoice Portal</div>
+
+  <div class="flex gap-6 text-lg">
+    <a href="index.html">Home</a>
+  </div>
+</nav>
+
+<!-- ADMIN LOGIN -->
+<section class="px-6 py-24">
+  <div class="max-w-md mx-auto bg-slate-900 p-8 rounded-xl shadow-lg">
+
+    <div class="text-center mb-8">
+      <div class="text-5xl mb-2">🛡️</div>
+      <h1 class="text-3xl font-bold text-cyan-400">Admin Login</h1>
+    </div>
+
+    <div class="space-y-6">
+
+      <div>
+        <label>Username</label>
+        <input id="adminUser" class="w-full px-4 py-2 rounded bg-slate-800" placeholder="admin">
+      </div>
+
+      <div>
+        <label>Password</label>
+        <input id="adminPass" type="password" class="w-full px-4 py-2 rounded bg-slate-800" placeholder="1234">
+      </div>
+
+      <button type="button" onclick="adminLogin()"
+        class="w-full bg-red-500 py-3 rounded font-bold text-black">
+        Login as Admin
+      </button>
+
+      <p id="err" class="text-red-400 text-center"></p>
+
+    </div>
+
+  </div>
+</section>
+
+<script>
+function adminLogin() {
+  const u = document.getElementById("adminUser").value;
+  const p = document.getElementById("adminPass").value;
+
+  if (u === "Navya24" && p === "Navya@1234") {
+    localStorage.setItem("admin", "true");
+    window.location.href = "admin-dashboard.html";
+  } else {
+    document.getElementById("err").innerText = "Invalid admin login";
+  }
+}
+</script>
+
+</body>
+</html>

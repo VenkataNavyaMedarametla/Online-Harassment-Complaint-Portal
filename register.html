@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registration - SafeVoice Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="app.js" defer></script> <!-- IMPORTANT -->
+</head>
+<body class="bg-slate-950 text-white">
+
+<!-- ================= NAVBAR ================= -->
+<nav class="bg-slate-900 px-10 py-5 flex justify-between items-center shadow-lg">
+
+  <div class="text-3xl font-bold text-cyan-400 flex items-center gap-2">
+    🛡️ <span>SafeVoice Portal</span>
+  </div>
+
+  <div class="flex flex-row gap-6 text-lg font-semibold items-center">
+    <a href="index.html">Home</a>
+    <a href="register.html" class="text-cyan-400">Registration</a>
+    <a href="login.html">Login</a>
+    <a href="submit.html">Guest Mode</a>
+    <a href="admin.html">Admin</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+</nav>
+
+<!-- ================= REGISTRATION ================= -->
+<section class="px-6 py-16">
+
+  <div class="max-w-2xl mx-auto bg-slate-900 p-8 rounded-xl shadow-lg">
+
+    <div class="text-center mb-8">
+      <div class="text-5xl mb-2">📝</div>
+      <h1 class="text-3xl font-bold text-cyan-400">User Registration</h1>
+      <p class="text-slate-400 mt-2">Create your SafeVoice account</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <div>
+        <label>Full Name</label>
+        <input id="regName" class="input" placeholder="Enter your name">
+      </div>
+
+      <div>
+        <label>Email</label>
+        <input id="regEmail" class="input" placeholder="Enter your email">
+      </div>
+
+      <div>
+        <label>Phone</label>
+        <input id="regPhone" class="input" placeholder="Enter phone">
+      </div>
+
+      <div>
+        <label>Age</label>
+        <input id="regAge" class="input" placeholder="Enter age">
+      </div>
+
+      <div>
+        <label>Gender</label>
+        <select id="regGender" class="input">
+          <option value="">Select</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Location</label>
+        <input id="regLocation" class="input" placeholder="Enter location">
+      </div>
+
+      <div class="md:col-span-2">
+        <label>Password</label>
+        <input id="regPass" type="password" class="input" placeholder="Enter password">
+      </div>
+
+      <div class="md:col-span-2">
+        <button onclick="registerUser()" class="btn w-full">Register</button>
+      </div>
+
+    </div>
+
+    <div id="regResult" class="text-green-400 text-center mt-4"></div>
+
+    <p class="text-center text-slate-400 mt-6">
+      Already have an account?
+      <a href="login.html" class="text-cyan-400">Login here</a>
+    </p>
+
+  </div>
+
+</section>
+
+<style>
+.input{
+  background:#1e293b;
+  padding:10px;
+  width:100%;
+  border-radius:6px;
+}
+.btn{
+  background:#22c55e;
+  color:black;
+  padding:12px;
+  border-radius:6px;
+  font-weight:bold;
+}
+</style>
+
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>File Complaint</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-white">
+
+<div class="p-20 max-w-xl mx-auto">
+  <h1 class="text-3xl text-cyan-400 mb-6 text-center">File Complaint</h1>
+
+  <!-- Victim Name -->
+  <label class="block mb-1 text-slate-300">Victim / Your Name</label>
+  <input id="victim" placeholder="Enter your name" class="input">
+
+  <!-- Accused Name -->
+  <label class="block mb-1 text-slate-300 mt-4">Ragging Person Name</label>
+  <input id="accused" placeholder="Enter accused person's name" class="input">
+
+  <!-- Location -->
+  <label class="block mb-1 text-slate-300 mt-4">Incident Location</label>
+  <input id="location" placeholder="Enter incident location" class="input">
+
+  <!-- Proof Upload -->
+  <label class="block mb-1 text-slate-300 mt-4">Upload Proof (Image / Video)</label>
+  <input type="file" id="upload" class="input">
+
+  <!-- Accused Info -->
+  <label class="block mb-1 text-slate-300 mt-4">Accused Personal Info (Phone / Email)</label>
+  <input id="ainfo" placeholder="Phone / Email" class="input">
+
+  <!-- Description -->
+  <label class="block mb-1 text-slate-300 mt-4">Complaint Description</label>
+  <textarea id="desc" placeholder="Explain the incident..." class="input"></textarea>
+
+  <!-- Submit Button -->
+  <button onclick="submitComplaint()" class="btn mt-6">Submit Complaint</button>
+
+  <!-- RESULT / MESSAGE BOX -->
+  <div id="resultBox" class="hidden mt-6 p-4 bg-slate-800 rounded text-center font-bold"></div>
+
+  <!-- Back Button -->
+  <a href="dashboard.html" class="backbtn mt-4 block text-center">
+    ⬅ Back to Dashboard
+  </a>
+</div>
+
+<style>
+.input{
+  background:#1e293b;
+  padding:10px;
+  margin:5px 0;
+  width:100%;
+  border-radius:6px;
+}
+.btn{
+  background:#22c55e;
+  color:black;
+  padding:12px;
+  width:100%;
+  border-radius:6px;
+  font-weight:bold;
+}
+.backbtn{
+  background:#334155;
+  padding:12px;
+  border-radius:6px;
+  width:100%;
+  color:white;
+  text-decoration:none;
+}
+.backbtn:hover{
+  background:#475569;
+}
+</style>
+
+<script>
+async function submitComplaint() {
+  const victim = document.getElementById("victim").value.trim();
+  const accused = document.getElementById("accused").value.trim();
+  const location = document.getElementById("location").value.trim();
+  const desc = document.getElementById("desc").value.trim();
+  const ainfo = document.getElementById("ainfo").value.trim();
+  const fileInput = document.getElementById("upload");
+
+  const box = document.getElementById("resultBox");
+  box.classList.remove("hidden");
+
+  // ❌ Validation message (NO POPUP)
+  if (!victim || !accused || !location || !desc) {
+    box.className = "mt-6 p-4 bg-red-900 rounded text-center font-bold text-red-300";
+    box.innerHTML = "⚠️ Please fill all required fields.";
+    return;
+  }
+
+  // 🔥 Use FormData for file upload
+  const formData = new FormData();
+  formData.append("userName", victim);
+  formData.append("email", ainfo || "");
+  formData.append("accusedName", accused);
+  formData.append("location", location);
+  formData.append("contact", ainfo || "");
+  formData.append("description", desc);
+  formData.append("mode", "user");   // LOGIN USER
+
+  if (fileInput.files.length > 0) {
+    formData.append("upload", fileInput.files[0]);  // 🔥 must be "upload"
+  }
+
+  // ⏳ Loading message
+  box.className = "mt-6 p-4 bg-slate-800 rounded text-center font-bold text-yellow-300";
+  box.innerHTML = "⏳ Submitting complaint, please wait...";
+
+  try {
+    const res = await fetch("http://localhost:3000/api/complaints", {
+      method: "POST",
+      body: formData
+    });
+
+    const data = await res.json();
+
+    // ✅ Success message
+    box.className = "mt-6 p-4 bg-slate-800 rounded text-center font-bold text-green-400";
+    box.innerHTML = `
+      ✅ Complaint Submitted Successfully!<br><br>
+      🆔 <span class="text-yellow-400 text-xl">${data.trackingId}</span><br><br>
+      ⚠️ Please save this ID for tracking.
+    `;
+
+  } catch (err) {
+    console.error(err);
+    box.className = "mt-6 p-4 bg-red-900 rounded text-center font-bold text-red-300";
+    box.innerHTML = "❌ Server error. Please try again later.";
+  }
+}
+</script>
+
+</body>
+</html>

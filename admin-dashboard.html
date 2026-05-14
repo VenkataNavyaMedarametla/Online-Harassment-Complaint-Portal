@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-white">
+
+  <!-- NAVBAR -->
+  <div class="bg-slate-800 p-4 flex justify-between items-center">
+    <h1 class="text-xl font-bold text-red-400">SafeVoice Admin Panel</h1>
+    <div class="flex gap-4">
+      <a href="./index.html" class="bg-slate-500 px-4 py-2 rounded inline-block">Home</a>
+    </div>
+  </div>
+
+  <!-- SEARCH -->
+  <div id="searchBox" class="p-4">
+    <input id="searchInput" onkeyup="searchTable()" class="w-full p-2 text-black rounded"
+           placeholder="Search by ID, Name, Email..." />
+  </div>
+
+  <!-- USERS TABLE -->
+  <div id="usersSection" class="p-4">
+    <h2 class="text-xl font-bold mb-4">User Complaints</h2>
+    <table class="w-full border border-slate-700">
+      <thead class="bg-slate-800">
+        <tr>
+          <th>ID</th>
+          <th>User</th>
+          <th>Email</th>
+          <th>Accused</th>
+          <th>Description</th>
+          <th>Location</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="usersTable"></tbody>
+    </table>
+  </div>
+
+<script>
+const API = "http://localhost:3000/api/complaints";
+let allData = [];
+
+/* =========================
+   LOAD ONLY USER DATA
+========================= */
+async function loadData() {
+  const res = await fetch(API);
+  const data = await res.json();
+
+  // 🔥 Only USER complaints
+  allData = data.filter(r => String(r.mode).toLowerCase() === "user");
+
+  renderUsers();
+}
+
+/* =========================
+   STATUS UPDATE
+========================= */
+async function updateStatus(id, newStatus) {
+  await fetch(`${API}/${id}/status`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ status: newStatus })
+  });
+  loadData();
+}
+
+function statusDropdown(r) {
+  return `
+    <select class="text-black p-1 rounded"
+      onchange="updateStatus(${r.id}, this.value)">
+      <option ${r.status === "Pending" ? "selected" : ""}>Pending</option>
+      <option ${r.status === "In Progress" ? "selected" : ""}>In Progress</option>
+      <option ${r.status === "Resolved" ? "selected" : ""}>Resolved</option>
+      <option ${r.status === "Rejected" ? "selected" : ""}>Rejected</option>
+    </select>
+  `;
+}
+
+/* =========================
+   RENDER USERS
+========================= */
+function renderUsers(data = null) {
+  const table = document.getElementById("usersTable");
+  table.innerHTML = "";
+
+  const users = data || allData;
+
+  users.forEach(r => {
+    table.innerHTML += `
+      <tr class="border-b text-center">
+        <td>${r.id}</td>
+        <td>${r.userName || "-"}</td>
+        <td>${r.email || "-"}</td>
+        <td>${r.accusedName}</td>
+        <td>${r.description}</td>
+        <td>${r.location}</td>
+        <td>${statusDropdown(r)}</td>
+      </tr>
+    `;
+  });
+}
+
+/* =========================
+   SEARCH
+========================= */
+function searchTable() {
+  const q = document.getElementById("searchInput").value.toLowerCase();
+
+  const filtered = allData.filter(r =>
+    String(r.id).includes(q) ||
+    (r.userName || "").toLowerCase().includes(q) ||
+    (r.email || "").toLowerCase().includes(q)
+  );
+
+  renderUsers(filtered);
+}
+
+// 🔥 Load data on page load
+loadData();
+</script>
+
+</body>
+</html>
